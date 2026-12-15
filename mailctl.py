@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / ".state"
 INSTALLED = STATE / "installed.json"
 INITIALIZING = STATE / "initializing.json"
-PROJECT = os.environ.get("COMPOSE_PROJECT_NAME", "modular-webmail")
+PROJECT = os.environ.get("COMPOSE_PROJECT_NAME", "webmail-modular")
 
 
 def compose(settings, *args, extra_env=None, **kwargs):

@@ -4,6 +4,8 @@
 
 برای هر سرور پروژه را کپی کنید و **`mail.json`** را پر کنید. فایل‌های Compose، تنظیمات Roundcube و پیکربندی اولیهٔ Stalwart از همین ورودی استفاده می‌کنند. هنگام نصب، رمز صندوق در ترمینال پرسیده می‌شود. داده‌های ایمیل، تنظیمات وب‌میل و گواهی‌های Caddy در والیوم‌های جداگانه قرار دارند.
 
+نام پیش‌فرض پروژه در Docker Compose اکنون `webmail-modular` است. اگر قبلاً سرویس را راه‌اندازی کرده‌اید، پیش از اجرای `mailctl.py` متغیر محیطی `COMPOSE_PROJECT_NAME` را به نام قبلی پروژه تنظیم کنید تا از همان شبکه و والیوم‌ها استفاده شود. نام پروژه را با `docker compose ls -a` می‌توانید ببینید.
+
 ## پیش‌نیازهای سرور
 
 - سرور Linux با Docker Engine، افزونهٔ Docker Compose، Python 3.9 یا جدیدتر، OpenSSL و `dig`.
@@ -40,7 +42,7 @@ python3 mailctl.py dns
 python3 mailctl.py proxy-config
 ```
 
-خروجی پیش‌فرض برای پراکسی روی همان میزبان یا کانتینری با host networking است. برای پراکسی Docker روی شبکهٔ bridge، پراکسی را پس از نصب به شبکهٔ `modular-webmail_mail` وصل کنید و بلوک‌ها را با `python3 mailctl.py proxy-config --docker-network` بگیرید. برای Nginx یا پراکسی دیگر، همان نام‌ها، پورت‌ها و مسیر چالش را در پیکربندی پراکسی تعریف کنید. [چالش HTTP-01 در Stalwart](https://stalw.art/docs/server/tls/acme/challenges/)
+خروجی پیش‌فرض برای پراکسی روی همان میزبان یا کانتینری با host networking است. برای پراکسی Docker روی شبکهٔ bridge، پراکسی را پس از نصب به شبکهٔ `webmail-modular_mail` وصل کنید و بلوک‌ها را با `python3 mailctl.py proxy-config --docker-network` بگیرید. برای Nginx یا پراکسی دیگر، همان نام‌ها، پورت‌ها و مسیر چالش را در پیکربندی پراکسی تعریف کنید. [چالش HTTP-01 در Stalwart](https://stalw.art/docs/server/tls/acme/challenges/)
 
 ۳. نصب را در ترمینال اجرا کنید. رمز `info` باید حداقل ۱۶ کاراکتر داشته باشد. نصب کلید DKIM را ایجاد می‌کند و فقط رکورد عمومی آن را در خروجی DNS چاپ می‌کند. در تکرار نصب، حساب موجود دوباره ساخته نمی‌شود.
 

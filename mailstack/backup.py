@@ -28,7 +28,7 @@ def package_archive(destination, payload, installed):
 def extract_archive(source, payload):
     with ZipFile(source) as archive:
         if sorted(archive.namelist()) != sorted((MANIFEST, PAYLOAD)):
-            raise ValueError("This is not a modular-webmail backup.")
+            raise ValueError("This is not a webmail-modular backup.")
         with archive.open(MANIFEST) as manifest:
             installed = json.loads(manifest.read(64 * 1024 + 1))
         if (not isinstance(installed, dict) or installed.get("format") != 1
