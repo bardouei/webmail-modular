@@ -1,0 +1,12 @@
+{
+  "deployment": "ip-demo",
+  "domain": "webmail.test",
+  "additional_domains": ["sandbox.test"],
+  "mail_host": "mail.webmail.test",
+  "webmail_host": "webmail.webmail.test",
+  "public_ipv4": "203.0.113.10",
+  "acme_email": "",
+  "web_mode": "external",
+  "ip_demo_http_port": 18080,
+  "ip_demo_https_port": 8443
+}

@@ -1,0 +1,25 @@
+services:
+  stalwart:
+    ports: !reset []
+  roundcube:
+    environment:
+      ROUNDCUBEMAIL_REQUEST_PATH: /webmail/
+    volumes:
+      - ./.state/demo-ca.pem:/etc/roundcube/demo-ca.pem:ro
+  caddy:
+    environment:
+      PUBLIC_IPV4: ${WEBMAIL_PUBLIC_IPV4:?Use mailctl.py}
+    ports: !override
+      - "127.0.0.1:${WEBMAIL_DEMO_HTTP_PORT:?Use mailctl.py}:80"
+      - "0.0.0.0:${WEBMAIL_DEMO_HTTPS_PORT:?Use mailctl.py}:443"
+    volumes:
+      - ./Caddyfile.demo:/etc/caddy/Caddyfile:ro
+    networks: !override
+      mail: {}
+      ingress:
+        gw_priority: 1
+
+networks:
+  mail:
+    internal: true
+  ingress:

@@ -1,0 +1,24 @@
+{
+	default_sni {$PUBLIC_IPV4}
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://{$PUBLIC_IPV4} {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			profile shortlived
+			disable_tlsalpn_challenge
+		}
+	}
+
+	redir /webmail /webmail/ 308
+	handle_path /webmail/* {
+		reverse_proxy roundcube:80
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,94 @@
+x-stalwart: &stalwart
+  image: ghcr.io/stalwartlabs/stalwart:v1.2.4
+  volumes:
+    - ./stalwart.json:/etc/stalwart/config.json:ro
+    - stalwart_data:/var/lib/stalwart
+
+services:
+  stalwart:
+    <<: *stalwart
+    restart: unless-stopped
+    ports:
+      - "${MAIL_BIND_IPV4:?Use mailctl.py}:25:25"
+      - "${MAIL_BIND_IPV4:?Use mailctl.py}:465:465"
+      - "${MAIL_BIND_IPV4:?Use mailctl.py}:587:587"
+      - "${MAIL_BIND_IPV4:?Use mailctl.py}:993:993"
+    networks:
+      mail:
+        aliases:
+          - ${MAIL_HOST:?Use mailctl.py}
+          - webmail-stalwart
+
+  roundcube:
+    image: ${ROUNDCUBE_IMAGE:-roundcube/roundcubemail:1.7.7-apache}
+    restart: unless-stopped
+    environment:
+      ROUNDCUBEMAIL_DB_TYPE: sqlite
+      ROUNDCUBEMAIL_DEFAULT_HOST: ssl://${MAIL_HOST:?Use mailctl.py}
+      ROUNDCUBEMAIL_DEFAULT_PORT: "993"
+      ROUNDCUBEMAIL_SMTP_SERVER: tls://${MAIL_HOST:?Use mailctl.py}
+      ROUNDCUBEMAIL_SMTP_PORT: "587"
+    volumes:
+      - roundcube_data:/var/roundcube/db
+      - ./roundcube.php:/var/roundcube/config/mail-info.php:ro
+    networks:
+      mail:
+        aliases: [webmail-roundcube]
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    profiles: [standalone]
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    environment:
+      MAIL_HOST: ${MAIL_HOST:?Use mailctl.py}
+      WEBMAIL_HOST: ${WEBMAIL_HOST:?Use mailctl.py}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [mail]
+
+  recovery:
+    <<: *stalwart
+    profiles: [setup]
+    environment:
+      STALWART_RECOVERY_MODE: "1"
+      STALWART_RECOVERY_ADMIN: ${STALWART_RECOVERY_ADMIN:-}
+    networks: [setup]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz/live"]
+      interval: 2s
+      timeout: 3s
+      start_period: 3s
+      retries: 30
+
+  cli:
+    image: ghcr.io/stalwartlabs/cli:2.0.1
+    profiles: [setup]
+    networks: [setup]
+
+  archive:
+    image: ghcr.io/stalwartlabs/stalwart:v1.2.4
+    profiles: [maintenance]
+    network_mode: none
+    user: "0:0"
+    entrypoint: ["/bin/tar"]
+    volumes:
+      - stalwart_data:/volumes/stalwart_data
+      - roundcube_data:/volumes/roundcube_data
+      - caddy_data:/volumes/caddy_data
+      - caddy_config:/volumes/caddy_config
+
+networks:
+  mail:
+  setup:
+
+volumes:
+  stalwart_data:
+  roundcube_data:
+  caddy_data:
+  caddy_config:

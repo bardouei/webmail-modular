@@ -1,0 +1,12 @@
+{
+  "domain": "example.com",
+  "mail_host": "mail.example.com",
+  "webmail_host": "webmail.example.com",
+  "public_ipv4": "203.0.113.10",
+  "acme_email": "ops@example.net",
+  "web_mode": "standalone",
+  "mail_bind_ipv4": "0.0.0.0",
+  "webmail_proxy_port": 8098,
+  "acme_proxy_port": 8099,
+  "additional_domains": []
+}

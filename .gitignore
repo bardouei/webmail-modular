@@ -1,0 +1,4 @@
+/mail.json
+/.state/
+__pycache__/
+*.mailbackup

@@ -1,0 +1,7 @@
+services:
+  stalwart:
+    ports:
+      - "127.0.0.1:${ACME_PROXY_PORT:?Use mailctl.py}:8080"
+  roundcube:
+    ports:
+      - "127.0.0.1:${WEBMAIL_PROXY_PORT:?Use mailctl.py}:80"

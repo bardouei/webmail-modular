@@ -1,0 +1,20 @@
+{
+	email {$ACME_EMAIL}
+}
+
+http://{$MAIL_HOST} {
+	@challenge {
+		method GET
+		path /.well-known/acme-challenge/*
+	}
+	handle @challenge {
+		reverse_proxy stalwart:8080
+	}
+	handle {
+		respond 404
+	}
+}
+
+{$WEBMAIL_HOST} {
+	reverse_proxy roundcube:80
+}
