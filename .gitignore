@@ -2,3 +2,22 @@
 /.state/
 __pycache__/
 *.mailbackup
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Python
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Local configuration
+.env
+.env.local
+.env.*.local
