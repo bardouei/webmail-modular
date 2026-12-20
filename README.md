@@ -1,5 +1,11 @@
 # وب‌میل ماژولار
 
+[![Offline tests](https://github.com/bardouei/webmail-modular/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bardouei/webmail-modular/actions/workflows/ci.yml)
+
+[راهنمای مشارکت](CONTRIBUTING.md) · [تغییرات](CHANGELOG.md)
+
+Stalwart handles mail, Roundcube provides webmail and Caddy serves the standalone web endpoint. [Run the offline checks](CONTRIBUTING.md#offline-tests) before configuring a server.
+
 یک استقرار Docker Compose برای SMTP، IMAP و وب‌میل. **Stalwart** ایمیل و حساب‌ها را مدیریت می‌کند، **Roundcube** رابط وب‌میل است و **Caddy** در حالت مستقل، HTTPS وب‌میل و مسیر چالش گواهی را فراهم می‌کند. نصب اولیه برای هر دامنه یک صندوق با نام پیش‌فرض `info` می‌سازد. `postmaster@دامنه` نام مستعار همان صندوق است.
 
 برای هر سرور پروژه را کپی کنید و **`mail.json`** را پر کنید. فایل‌های Compose، تنظیمات Roundcube و پیکربندی اولیهٔ Stalwart از همین ورودی استفاده می‌کنند. هنگام نصب، رمز صندوق در ترمینال پرسیده می‌شود. داده‌های ایمیل، تنظیمات وب‌میل و گواهی‌های Caddy در والیوم‌های جداگانه قرار دارند.
